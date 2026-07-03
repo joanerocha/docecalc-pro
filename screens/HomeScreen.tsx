@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Alert,
   ScrollView,
 } from "react-native";
 
@@ -11,6 +10,8 @@ import { Colors } from "../constants/colors";
 import PrimaryButton from "../components/Button/PrimaryButton";
 import NumberInput from "../components/Input/NumberInput";
 import Card from "../components/Card/Card";
+import ResultCard from "../components/Card/ResultCard";
+import InfoCard from "../components/Card/InfoCard";
 
 import { calculate } from "../services/calculator";
 
@@ -20,36 +21,25 @@ export default function HomeScreen() {
   const [brix, setBrix] = useState("70");
   const [st, setSt] = useState("11.8");
   const [proporcao, setProporcao] = useState("5");
+  const [resultado, setResultado] = useState<any>(null);
 
   function calcular() {
 
-  const resultado = calculate({
+    const r = calculate({
 
-    desiredKg: Number(kgDoce),
+      desiredKg: Number(kgDoce),
 
-    brix: Number(brix),
+      brix: Number(brix),
 
-    solids: Number(st),
+      solids: Number(st),
 
-    proportion: Number(proporcao),
+      proportion: Number(proporcao),
 
-  });
+    });
 
-  Alert.alert(
+    setResultado(r);
 
-    "Resultado",
-
-`Leite: ${resultado.milkKg.toFixed(2)} kg
-
-Leite: ${resultado.milkLiters.toFixed(2)} L
-
-Açúcar: ${resultado.sugarKg.toFixed(2)} kg
-
-Água evaporada: ${resultado.evaporatedWater.toFixed(2)} kg`
-
-  );
-
-}
+  }
 
   return (
     <ScrollView
@@ -95,9 +85,29 @@ Açúcar: ${resultado.sugarKg.toFixed(2)} kg
           title="CALCULAR"
           onPress={calcular}
         />
+        {resultado && (
+          <>
+            <InfoCard
+              icon="🥛"
+              title="Leite Necessário"
+              value={`${resultado.milkKg.toFixed(2)} kg`}
+              subtitle={`≈ ${resultado.milkLiters.toFixed(2)} litros`}
+            />
 
+            <InfoCard
+              icon="🍚"
+              title="Açúcar"
+              value={`${resultado.sugarKg.toFixed(2)} kg`}
+            />
+
+            <InfoCard
+              icon="💧"
+              title="Água Evaporada"
+              value={`${resultado.evaporatedWater.toFixed(2)} kg`}
+            />
+          </>
+        )}
       </Card>
-
     </ScrollView>
   );
 }

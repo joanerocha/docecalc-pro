@@ -1,16 +1,7 @@
-export interface CalculationInput {
-  desiredKg: number;
-  brix: number;
-  solids: number;
-  proportion: number;
-}
-
-export interface CalculationResult {
-  milkKg: number;
-  milkLiters: number;
-  sugarKg: number;
-  evaporatedWater: number;
-}
+import {
+  CalculationInput,
+  CalculationResult,
+} from "../types/Calculation";
 
 const MILK_DENSITY = 1.032;
 
